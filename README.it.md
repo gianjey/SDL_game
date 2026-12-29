@@ -77,10 +77,10 @@ Aprire `ChapterN/SDL_game.sln` e avviare.
 
 ## Prove
 
-Il 29 dicembre 2026 le dodici soluzioni sono state compilate in una copia del repository con MSBuild di Visual Studio 2026 (Debug, x86). Due impostazioni sono state sostituite dalla riga di comando, perché sul computer usato non sono installati il toolset v141 e il Windows SDK 10.0.17763: al loro posto sono stati usati il toolset v143 (MSVC 14.44) e il Windows SDK installato. Nemmeno SDL2 è installato, quindi le intestazioni e le librerie x86 di SDL 2.0.3 e SDL2_image 2.0.0 sono state prese dalla cartella `External` del repository gameprogcpp_code.
+Il 29 dicembre 2026 le dodici soluzioni sono state compilate in una copia del repository con MSBuild di Visual Studio 2026 (Debug, x86), senza modificare i file di progetto. Alcune impostazioni sono state sostituite dalla riga di comando, perché sul computer usato non ci sono il toolset v141, il Windows SDK 10.0.17763 e la cartella `C:\SDL\lib`: al loro posto sono stati usati il toolset v143 (MSVC 14.44) e il Windows SDK installato. Le intestazioni e le librerie x86 di SDL2 vengono dal pacchetto di sviluppo ufficiale di SDL2 2.28.5; quelle di SDL2_image, che su quel computer non è installato, dalla cartella `External` del repository gameprogcpp_code (SDL2_image 2.0.0); zlib 1.4 è stata compilata dai sorgenti come libreria statica e collegata al posto di `zlibwapi.lib`.
 
-- Tutti i sorgenti dei dodici capitoli si compilano, tranne `LevelParser.cpp` di `Chapter7.1`, che richiede le intestazioni di zlib, assenti su quel computer.
-- I progetti così come sono non arrivano al collegamento, perché lì `C:\SDL\lib` non esiste. I file oggetto dei capitoli da 1 a 6 sono stati collegati a mano con quelle librerie x86, senza errori; `Chapter7.1` non è stato collegato.
+- Tutti e dodici i capitoli si compilano e si collegano senza errori, compreso `Chapter7.1`: ciascuno produce `SDL_game.exe`.
+- Il compilatore emette 74 avvisi in tutto (conversioni tra tipi numerici e confronti tra valori con e senza segno); sono stati lasciati come sono.
 - Il compilatore ha segnalato un difetto, corretto in questa copia: `MenuState::onEnter` in `Chapter5.1` terminava senza restituire un valore; ora restituisce `true`, come nei capitoli successivi.
 
 Gli eseguibili non sono stati avviati. La descrizione del gioco viene dalla lettura del codice e della cronologia dei commit; per questo non ci sono immagini del gioco in esecuzione, ma solo le immagini già presenti nel repository e lo schema degli stati.

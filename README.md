@@ -77,10 +77,10 @@ Open `ChapterN/SDL_game.sln` and run.
 
 ## Verification
 
-On 29 December 2026 the twelve solutions were compiled in a copy of the repository with MSBuild from Visual Studio 2026 (Debug, x86). Two settings were overridden on the command line, because the v141 toolset and the Windows SDK 10.0.17763 are not installed on the computer used: the v143 toolset (MSVC 14.44) and the installed Windows SDK were used instead. SDL2 is not installed either, so the headers and the x86 libraries of SDL 2.0.3 and SDL2_image 2.0.0 were taken from the `External` folder of the gameprogcpp_code repository.
+On 29 December 2026 the twelve solutions were built in a copy of the repository with MSBuild from Visual Studio 2026 (Debug, x86), without changing the project files. Some settings were overridden on the command line, because the computer used has neither the v141 toolset nor the Windows SDK 10.0.17763, and it has no `C:\SDL\lib` folder: the v143 toolset (MSVC 14.44) and the installed Windows SDK were used instead. The headers and the x86 libraries of SDL2 came from the official SDL2 2.28.5 development package; those of SDL2_image, which is not installed on that computer, from the `External` folder of the gameprogcpp_code repository (SDL2_image 2.0.0); zlib 1.4 was compiled from its sources as a static library and linked in place of `zlibwapi.lib`.
 
-- All the sources of the twelve chapters compile, except `LevelParser.cpp` of `Chapter7.1`, which needs the zlib headers, missing on that computer.
-- The projects do not link as they are, because `C:\SDL\lib` does not exist there. The object files of chapters 1 to 6 were linked by hand with those x86 libraries, without errors; `Chapter7.1` was not linked.
+- All twelve chapters compile and link without errors, `Chapter7.1` included: each one produces `SDL_game.exe`.
+- The compiler gives 74 warnings in all (conversions between numeric types and comparisons between signed and unsigned values); they were left as they are.
 - The compiler reported one defect, corrected in this copy: `MenuState::onEnter` in `Chapter5.1` ended without returning a value; it now returns `true`, as it does in the later chapters.
 
 The executables were not started. The description of the game comes from reading the code and the commit history; for this reason there are no pictures of the running game, only the images already in the repository and the state diagram.
