@@ -1,41 +1,47 @@
 # SDL_game
 
-Un piccolo gioco in C++ con SDL2, costruito un capitolo alla volta seguendo il libro *SDL Game Development* di Shaun Mitchell.
+**English** | [Italiano](README.it.md)
 
-Il codice è di velaro, che lo ha compilato su Windows 10 con Visual Studio 2017; questo repository ne è una copia.
+A small game in C++ with SDL2, built one chapter at a time following the book *SDL Game Development* by Shaun Mitchell.
 
-Ogni cartella `ChapterN` è un progetto completo di Visual Studio e contiene il gioco com'è alla fine di quel capitolo.
+The code is by velaro, who compiled it on Windows 10 with Visual Studio 2017; this repository is a copy of [kvelaro/SDL_game](https://github.com/kvelaro/SDL_game). The repository has no license file.
 
-![Foglio di sprite dell'elicottero del giocatore](assets/helicopter.png)
+Each `ChapterN` folder is a complete Visual Studio project and contains the game as it is at the end of that chapter: the solution `SDL_game.sln` and, in the `SDL_game` subfolder, the sources, the images and the DLLs.
 
-## I capitoli
+![Sprite sheet of the player's helicopter](assets/helicopter.png)
 
-| Cartella | Cosa aggiunge | Classi nuove |
+## The chapters
+
+| Folder | What it adds | New classes |
 | --- | --- | --- |
-| `Chapter1` | Finestra SDL e ciclo di gioco | `Game` |
-| `Chapter2` | Caricamento e disegno delle immagini, animazione | `TextureManager` |
-| `Chapter3.1` | Oggetti di gioco con l'ereditarietà | `GameObject`, `Player` |
-| `Chapter3.2` | Polimorfismo: un elenco di oggetti diversi | `Enemy` |
-| `Chapter3.3` | Classi base astratte | `SDLGameObject`, `LoaderParams` |
-| `Chapter4.1` | Vettori, velocità e accelerazione | `Vector2D` |
+| `Chapter1` | SDL window and game loop | `Game` |
+| `Chapter2` | Loading and drawing images, animation | `TextureManager` |
+| `Chapter3.1` | Game objects with inheritance | `GameObject`, `Player` |
+| `Chapter3.2` | Polymorphism: a list of different objects | `Enemy` |
+| `Chapter3.3` | Abstract base classes | `SDLGameObject`, `LoaderParams` |
+| `Chapter4.1` | Vectors, velocity and acceleration | `Vector2D` |
 | `Chapter4.2` | Mouse | `InputHandler` |
-| `Chapter4.3` | Tastiera | |
-| `Chapter5.1` | Stati del gioco: menu con Play ed Exit | `GameState`, `GameStateMachine`, `MenuState`, `PlayState`, `MenuButton` |
-| `Chapter5.2` | Pausa e game over | `PauseState`, `GameOverState`, `AnimatedGraphic` |
-| `Chapter6` | Stati e oggetti descritti in un file XML (`test.xml`) | `GameObjectFactory`, `StateParser`, `MainMenuState`, TinyXML |
-| `Chapter7.1` | Sfondo a tessere da una mappa di Tiled (`map1.tmx`) | `Level`, `LevelParser`, `Layer`, `TileLayer` |
+| `Chapter4.3` | Keyboard | |
+| `Chapter5.1` | Game states: menu with Play and Exit | `GameState`, `GameStateMachine`, `MenuState`, `PlayState`, `MenuButton` |
+| `Chapter5.2` | Pause and game over | `PauseState`, `GameOverState`, `AnimatedGraphic` |
+| `Chapter6` | States and objects described in an XML file (`test.xml`) | `GameObjectFactory`, `StateParser`, `MainMenuState`, TinyXML |
+| `Chapter7.1` | Tiled background from a Tiled map (`assets/map1.tmx`) | `Level`, `LevelParser`, `Layer`, `TileLayer` |
 
-La cartella `assets` in cima al repository raccoglie le immagini usate nei capitoli.
+The project grows from 2 `.cpp` files in `Chapter1` to 27 in `Chapter7.1`.
 
-## Gli stati del gioco
+The `assets` folder at the top of the repository collects the images used in the chapters.
 
-Dal capitolo 5 il gioco è una macchina a stati:
+## The game states
 
-![Stati del gioco e passaggi tra l'uno e l'altro](docs/img/stati.png)
+From chapter 5 the game is a state machine:
 
-Nel capitolo 7.1 il controllo dello scontro con il nemico è commentato, quindi il game over non scatta.
+![Game states and the transitions between them (labels in Italian)](docs/img/stati.png)
 
-Dal capitolo 6 gli stati non creano più i propri oggetti nel codice: li leggono da `test.xml`, dove ogni stato elenca immagini e oggetti.
+The diagram reads: from the main menu (Play and Exit buttons), Play starts the game, with the player's helicopter and an enemy; Esc opens the pause screen (Main menu and Resume buttons); hitting the enemy leads to the game over screen (Main menu and Restart buttons) in chapters 5.2 and 6. `GameStateMachine` keeps the states in a stack: pause and game over are pushed on top of the game, going back to the menu replaces the current state.
+
+In chapter 7.1 the check for the collision with the enemy is commented out, so the game over is never triggered.
+
+From chapter 6 the states no longer create their objects in code: they read them from `test.xml`, where each state lists its images and objects.
 
 ```xml
 <PLAY>
@@ -48,27 +54,33 @@ Dal capitolo 6 gli stati non creano più i propri oggetti nel codice: li leggono
 </PLAY>
 ```
 
-`GameObjectFactory` crea l'oggetto giusto a partire dal nome in `type`.
+`GameObjectFactory` creates the right object from the name in `type`.
 
-## Comandi
+## Controls
 
-| Tasto | Azione |
+| Key | Action |
 | --- | --- |
-| Frecce | Muovono l'elicottero |
-| Esc | Pausa |
-| Invio | Avvia la partita |
-| Mouse | Pulsanti dei menu |
+| Arrow keys | Move the helicopter |
+| Esc | Pause |
+| Enter | Starts the game |
+| Mouse | Menu buttons |
 
-## Compilare
+## Building
 
-Servono Visual Studio con gli strumenti per C++ e le librerie di sviluppo di SDL2 e SDL2_image.
+You need Visual Studio with the C++ tools and the development libraries of SDL2 and SDL2_image.
 
-- I progetti cercano le librerie in `C:\SDL\lib` (`SDL2.lib`, `SDL2main.lib`, `SDL2_image.lib`); in `Chapter7.1` anche `zlibwapi.lib`, con le intestazioni di zlib in una cartella personale dell'autore. I percorsi si cambiano nelle proprietà del progetto.
-- I progetti sono per gli strumenti v141 (Visual Studio 2017): con una versione più recente Visual Studio propone di aggiornarli.
-- Le DLL necessarie all'esecuzione (`SDL2.dll`, `SDL2_image.dll` e quelle dei formati immagine) sono già nella cartella di ogni capitolo.
+- The projects look for the libraries in `C:\SDL\lib` (`SDL2.lib`, `SDL2main.lib`, `SDL2_image.lib`); `Chapter7.1` also needs `zlibwapi.lib`, with the zlib headers in a personal folder of the author. The paths can be changed in the project properties.
+- The projects target the v141 toolset (Visual Studio 2017): a newer version of Visual Studio offers to upgrade them.
+- The DLLs needed at run time (`SDL2.dll`, `SDL2_image.dll` and those of the image formats) are already in each chapter's folder.
 
-Aprire `ChapterN/SDL_game.sln` e avviare.
+Open `ChapterN/SDL_game.sln` and run.
 
-## Prove
+## Verification
 
-Il progetto non è stato compilato per scrivere questa documentazione: sul computer usato mancano le librerie di sviluppo di SDL2. La descrizione viene dalla lettura del codice e della cronologia dei commit; per questo non ci sono immagini del gioco in esecuzione, ma solo le immagini già presenti nel repository e lo schema degli stati.
+On 29 December 2026 the twelve solutions were compiled in a copy of the repository with MSBuild from Visual Studio 2026 (Debug, x86). Two settings were overridden on the command line, because the v141 toolset and the Windows SDK 10.0.17763 are not installed on the computer used: the v143 toolset (MSVC 14.44) and the installed Windows SDK were used instead. SDL2 is not installed either, so the headers and the x86 libraries of SDL 2.0.3 and SDL2_image 2.0.0 were taken from the `External` folder of the gameprogcpp_code repository.
+
+- All the sources of the twelve chapters compile, except `LevelParser.cpp` of `Chapter7.1`, which needs the zlib headers, missing on that computer.
+- The projects do not link as they are, because `C:\SDL\lib` does not exist there. The object files of chapters 1 to 6 were linked by hand with those x86 libraries, without errors; `Chapter7.1` was not linked.
+- The compiler reported one defect, corrected in this copy: `MenuState::onEnter` in `Chapter5.1` ended without returning a value; it now returns `true`, as it does in the later chapters.
+
+The executables were not started. The description of the game comes from reading the code and the commit history; for this reason there are no pictures of the running game, only the images already in the repository and the state diagram.
