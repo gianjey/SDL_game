@@ -2,13 +2,36 @@
 
 **English** | [Italiano](README.it.md)
 
-A small game in C++ with SDL2, built one chapter at a time following the book *SDL Game Development* by Shaun Mitchell.
+<img src="docs/img/book-cover.jpg" width="180" align="right" alt="Cover of the book SDL Game Development by Shaun Mitchell, Packt Publishing">
+
+A small game in C++ with SDL2, built one chapter at a time following the book *SDL Game Development* by Shaun Mitchell (Packt Publishing, 2013, ISBN 978-1-84969-682-1).
 
 The code is by velaro, who compiled it on Windows 10 with Visual Studio 2017; this repository is a copy of [kvelaro/SDL_game](https://github.com/kvelaro/SDL_game). The repository has no license file.
 
 Each `ChapterN` folder is a complete Visual Studio project and contains the game as it is at the end of that chapter: the solution `SDL_game.sln` and, in the `SDL_game` subfolder, the sources, the images and the DLLs.
 
 ![Sprite sheet of the player's helicopter](assets/helicopter.png)
+
+<br clear="right">
+
+## The game running
+
+Screenshots taken on 30 December 2026 from the windows of the executables built from this repository (see [Verification](#verification)).
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/chapter6-menu.png" width="400" alt="Green window with the red Play and Exit buttons"><br>Chapter 6: main menu</td>
+<td align="center"><img src="docs/img/chapter6-play.png" width="400" alt="Green window with a red helicopter and a green helicopter"><br>Chapter 6: the game, with the player's helicopter (red) and the enemy (green)</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/chapter6-pause.png" width="400" alt="Green window with the blue Main menu and Resume buttons"><br>Chapter 6: pause screen</td>
+<td align="center"><img src="docs/img/chapter7-tile-map.png" width="400" alt="Green window with blocks of stone topped with grass and a sign"><br>Chapter 7.1: the tiles of the map <code>map1.tmx</code></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/chapter2-animated-sprite.png" width="400" alt="Black window with a small running animal"><br>Chapter 2: the animated sprite <code>animate-alpha.png</code></td>
+<td></td>
+</tr>
+</table>
 
 ## The chapters
 
@@ -83,4 +106,10 @@ On 29 December 2026 the twelve solutions were built in a copy of the repository 
 - The compiler gives 74 warnings in all (conversions between numeric types and comparisons between signed and unsigned values); they were left as they are.
 - The compiler reported one defect, corrected in this copy: `MenuState::onEnter` in `Chapter5.1` ended without returning a value; it now returns `true`, as it does in the later chapters.
 
-The executables were not started. The description of the game comes from reading the code and the commit history; for this reason there are no pictures of the running game, only the images already in the repository and the state diagram.
+On 30 December 2026 five of the executables built the day before were started (chapters 1, 2, 4.3, 6 and 7.1), each from a copy of its `SDL_game` folder, with the images and the DLLs that are there; the screenshots above were taken from their windows.
+
+- `Chapter1` opens an empty black 640×480 window; `Chapter2` and `Chapter4.3` show the animated sprite.
+- `Chapter6` shows the menu; Enter starts the game, the arrow keys move the player's helicopter and Esc opens the pause screen.
+- `Chapter7.1` shows the menu and, after Enter, the tiles of the map.
+
+The menu buttons were not clicked with the mouse and the game over screen was not reached; the other seven chapters were not started. The rest of the description of the game comes from reading the code and the commit history.

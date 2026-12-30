@@ -2,13 +2,36 @@
 
 [English](README.md) | **Italiano**
 
-Un piccolo gioco in C++ con SDL2, costruito un capitolo alla volta seguendo il libro *SDL Game Development* di Shaun Mitchell.
+<img src="docs/img/book-cover.jpg" width="180" align="right" alt="Copertina del libro SDL Game Development di Shaun Mitchell, Packt Publishing">
+
+Un piccolo gioco in C++ con SDL2, costruito un capitolo alla volta seguendo il libro *SDL Game Development* di Shaun Mitchell (Packt Publishing, 2013, ISBN 978-1-84969-682-1).
 
 Il codice è di velaro, che lo ha compilato su Windows 10 con Visual Studio 2017; questo repository è una copia di [kvelaro/SDL_game](https://github.com/kvelaro/SDL_game). Il repository non ha un file di licenza.
 
 Ogni cartella `ChapterN` è un progetto completo di Visual Studio e contiene il gioco com'è alla fine di quel capitolo: la soluzione `SDL_game.sln` e, nella sottocartella `SDL_game`, i sorgenti, le immagini e le DLL.
 
 ![Foglio di sprite dell'elicottero del giocatore](assets/helicopter.png)
+
+<br clear="right">
+
+## Il gioco in esecuzione
+
+Schermate riprese il 30 dicembre 2026 dalle finestre degli eseguibili compilati da questo repository (vedi [Prove](#prove)).
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/chapter6-menu.png" width="400" alt="Finestra verde con i pulsanti rossi Play ed Exit"><br>Capitolo 6: menu principale</td>
+<td align="center"><img src="docs/img/chapter6-play.png" width="400" alt="Finestra verde con un elicottero rosso e uno verde"><br>Capitolo 6: la partita, con l'elicottero del giocatore (rosso) e il nemico (verde)</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/chapter6-pause.png" width="400" alt="Finestra verde con i pulsanti blu Main menu e Resume"><br>Capitolo 6: schermata di pausa</td>
+<td align="center"><img src="docs/img/chapter7-tile-map.png" width="400" alt="Finestra verde con blocchi di pietra coperti d'erba e un cartello"><br>Capitolo 7.1: le tessere della mappa <code>map1.tmx</code></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/chapter2-animated-sprite.png" width="400" alt="Finestra nera con un piccolo animale che corre"><br>Capitolo 2: lo sprite animato <code>animate-alpha.png</code></td>
+<td></td>
+</tr>
+</table>
 
 ## I capitoli
 
@@ -83,4 +106,10 @@ Il 29 dicembre 2026 le dodici soluzioni sono state compilate in una copia del re
 - Il compilatore emette 74 avvisi in tutto (conversioni tra tipi numerici e confronti tra valori con e senza segno); sono stati lasciati come sono.
 - Il compilatore ha segnalato un difetto, corretto in questa copia: `MenuState::onEnter` in `Chapter5.1` terminava senza restituire un valore; ora restituisce `true`, come nei capitoli successivi.
 
-Gli eseguibili non sono stati avviati. La descrizione del gioco viene dalla lettura del codice e della cronologia dei commit; per questo non ci sono immagini del gioco in esecuzione, ma solo le immagini già presenti nel repository e lo schema degli stati.
+Il 30 dicembre 2026 cinque degli eseguibili compilati il giorno prima sono stati avviati (capitoli 1, 2, 4.3, 6 e 7.1), ciascuno da una copia della sua cartella `SDL_game`, con le immagini e le DLL che vi si trovano; le schermate qui sopra sono state riprese dalle loro finestre.
+
+- `Chapter1` apre una finestra nera vuota di 640×480; `Chapter2` e `Chapter4.3` mostrano lo sprite animato.
+- `Chapter6` mostra il menu; Invio avvia la partita, le frecce muovono l'elicottero del giocatore ed Esc apre la schermata di pausa.
+- `Chapter7.1` mostra il menu e, dopo Invio, le tessere della mappa.
+
+I pulsanti dei menu non sono stati premuti con il mouse e la schermata di game over non è stata raggiunta; gli altri sette capitoli non sono stati avviati. Il resto della descrizione del gioco viene dalla lettura del codice e della cronologia dei commit.
